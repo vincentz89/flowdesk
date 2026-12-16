@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 interface NavbarProps {
-  active?: "home" | "request" | "track" | "dashboard";
+  active?: "home" | "request" | "track" | "demo" | "dashboard";
 }
 
 export function Navbar({ active }: NavbarProps) {
@@ -25,6 +25,9 @@ export function Navbar({ active }: NavbarProps) {
           </Link>
           <Link href="/track" className={linkClass(active === "track")}>
             Track Status
+          </Link>
+          <Link href="/demo" className={linkClass(active === "demo")}>
+            Live Demo
           </Link>
           <Link
             href="/dashboard"

@@ -31,6 +31,12 @@ export default function LandingPage() {
             >
               Track Existing Request
             </Link>
+            <Link
+              href="/demo"
+              className="rounded-lg border-2 border-[#93C5FD] bg-[#111C3A] px-6 py-3 text-base font-semibold text-white transition hover:bg-[#1B2B56] focus:outline-none focus:ring-2 focus:ring-[#93C5FD]"
+            >
+              Explore Demo Dashboard
+            </Link>
           </div>
         </section>
 
