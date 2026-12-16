@@ -43,3 +43,7 @@ next-env.d.ts
 
 
 playwright/.auth/
+
+# Playwright artifacts
+test-results/
+playwright-report/
