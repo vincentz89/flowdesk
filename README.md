@@ -14,13 +14,15 @@ Because Airtable exposes a REST API rather than a native GraphQL API, FlowDesk i
 ## Live Demo
 
 * **Production App:** [https://YOUR-VERCEL-DOMAIN.vercel.app](https://YOUR-VERCEL-DOMAIN.vercel.app)
+* **Interactive Admin Demo (No Login Required):** [https://YOUR-VERCEL-DOMAIN.vercel.app/demo](https://YOUR-VERCEL-DOMAIN.vercel.app/demo)
 
 | Route | Access | What to Try |
 |---|---|---|
-| [`/`](https://YOUR-VERCEL-DOMAIN.vercel.app) | Public | Landing page and workflow overview |
-| [`/request`](https://YOUR-VERCEL-DOMAIN.vercel.app/request) | Public | Submit a service request, copy the generated `FD-...` reference ID, and click **Track Request** for auto-filled status lookup |
-| [`/track`](https://YOUR-VERCEL-DOMAIN.vercel.app/track?ref=FD-20261215-3C9D4A) | Public (PII-Safe) | Opens pre-populated with seeded demo ID `FD-20261215-3C9D4A` (`IN_PROGRESS`) — also try `FD-20261212-6C1A9E` (`RESOLVED`) |
-| [`/dashboard`](https://YOUR-VERCEL-DOMAIN.vercel.app/dashboard) | Admin Allowlist | Protected by GitHub OAuth + `ADMIN_EMAIL_ALLOWLIST` (redirects unauthenticated visitors) |
+| [`/demo`](https://YOUR-VERCEL-DOMAIN.vercel.app/demo) | Public (Simulated State) | **Start here for the admin experience** — explore live KPIs, priority bars, search, status filters, pagination, inline status/priority edits, timestamped notes, and **Reset Demo Data** with 12 realistic records and zero Airtable calls |
+| [`/request`](https://YOUR-VERCEL-DOMAIN.vercel.app/request) | Public | Submit a live service request to Airtable, copy the generated `FD-...` reference ID, and jump directly into `/track` |
+| [`/track`](https://YOUR-VERCEL-DOMAIN.vercel.app/track?ref=FD-20261215-3C9D4A) | Public (PII-Safe) | Opens pre-populated with seeded Airtable ID `FD-20261215-3C9D4A` (`IN_PROGRESS`) — also try `FD-20261212-6C1A9E` (`RESOLVED`) |
+| [`/dashboard`](https://YOUR-VERCEL-DOMAIN.vercel.app/dashboard) | Admin Allowlist | Production operations console protected by Auth.js GitHub OAuth + `ADMIN_EMAIL_ALLOWLIST` |
+| [`/`](https://YOUR-VERCEL-DOMAIN.vercel.app) | Public | Landing page and end-to-end workflow overview |
 
 ---
 
