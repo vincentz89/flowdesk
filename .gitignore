@@ -47,3 +47,6 @@ playwright/.auth/
 # Playwright artifacts
 test-results/
 playwright-report/
+# Playwright artifacts
+test-results/
+playwright-report/
