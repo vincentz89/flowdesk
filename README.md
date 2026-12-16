@@ -1,10 +1,33 @@
 # FlowDesk
 
+[![FlowDesk CI](https://github.com/vincentz89/flowdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/vincentz89/flowdesk/actions/workflows/ci.yml)
+[![Deployed on Vercel](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://YOUR-VERCEL-DOMAIN.vercel.app)
+
 **From customer requests to automated business operations.**
 
 FlowDesk is a full-stack service request management and workflow automation platform built with **Next.js (App Router)**, **GraphQL Yoga**, **Airtable**, **Auth.js (GitHub OAuth)**, and **Zapier + Gmail**.
 
 Because Airtable exposes a REST API rather than a native GraphQL API, FlowDesk implements a dedicated server-side GraphQL layer, service layer, and resilient repository adapter that translates typed GraphQL operations into cached, retry-safe Airtable API calls—while keeping all credentials off the browser and operating within the **Airtable Free** and **Zapier Free** plans.
+
+---
+
+## Live Demo
+
+* **Production App:** [https://YOUR-VERCEL-DOMAIN.vercel.app](https://YOUR-VERCEL-DOMAIN.vercel.app)
+
+| Route | Access | What to Try |
+|---|---|---|
+| [`/`](https://YOUR-VERCEL-DOMAIN.vercel.app) | Public | Landing page and workflow overview |
+| [`/request`](https://YOUR-VERCEL-DOMAIN.vercel.app/request) | Public | Submit a service request, copy the generated `FD-...` reference ID, and click **Track Request** for auto-filled status lookup |
+| [`/track`](https://YOUR-VERCEL-DOMAIN.vercel.app/track?ref=FD-20261215-3C9D4A) | Public (PII-Safe) | Opens pre-populated with seeded demo ID `FD-20261215-3C9D4A` (`IN_PROGRESS`) — also try `FD-20261212-6C1A9E` (`RESOLVED`) |
+| [`/dashboard`](https://YOUR-VERCEL-DOMAIN.vercel.app/dashboard) | Admin Allowlist | Protected by GitHub OAuth + `ADMIN_EMAIL_ALLOWLIST` (redirects unauthenticated visitors) |
+
+---
+
+## Documentation
+
+* [**System Architecture & Engineering Decisions**](docs/ARCHITECTURE.md) — Layered design, Airtable quota mitigation, caching/deduplication, and Zapier Free trade-offs
+* [**GraphQL API Reference**](docs/API_DOCUMENTATION.md) — Complete schema, authorization rules, error codes, and example queries/mutations
 
 ---
 
@@ -238,7 +261,7 @@ Configure a single 2-step Zap named **`FLOWDESK - New Request Notification`**:
 ### 1. Clone and Install Dependencies
 
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/flowdesk.git
+git clone https://github.com/vincentz89/flowdesk.git
 cd flowdesk
 npm install
 ```
