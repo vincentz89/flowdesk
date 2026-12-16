@@ -1,0 +1,51 @@
+name: FlowDesk CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Test & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
+      - name: Run Vitest unit & integration tests
+        run: npx vitest run
+
+      - name: Verify Next.js production build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: pat_ci_placeholder_token
+          AIRTABLE_BASE_ID: app_ci_placeholder_base
+          AIRTABLE_REQUESTS_TABLE_ID: SERVICE REQUESTS
+          AUTH_SECRET: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+          AUTH_TRUST_HOST: "true"
+          GITHUB_CLIENT_ID: ci_placeholder_client_id
+          GITHUB_CLIENT_SECRET: ci_placeholder_client_secret
+          ADMIN_EMAIL_ALLOWLIST: admin@example.com
+          NEXT_PUBLIC_APP_URL: http://localhost:3000
