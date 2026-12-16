@@ -6,7 +6,14 @@ import { checkRateLimit } from "@/lib/utils/rate-limit";
 import { RequestService } from "@/services/request.service";
 import type { RequestPriority, RequestStatus, RequestsFilter } from "@/types/request";
 
-const requestService = new RequestService();
+let defaultService: RequestService | null = null;
+
+function getDefaultService(): RequestService {
+  if (!defaultService) {
+    defaultService = new RequestService();
+  }
+  return defaultService;
+}
 
 function requireAdmin(ctx: GraphQLContext): string {
   if (!ctx.isAdmin || !ctx.adminEmail) {
@@ -52,7 +59,7 @@ export const resolvers = {
     ) => {
       requireAdmin(ctx);
       try {
-        return await requestService.listRequests(args.filter);
+        return await getDefaultService().listRequests(args.filter);
       } catch (error) {
         handleResolverError(error);
       }
@@ -65,7 +72,7 @@ export const resolvers = {
     ) => {
       requireAdmin(ctx);
       try {
-        return await requestService.getRequestById(args.requestId);
+        return await getDefaultService().getRequestById(args.requestId);
       } catch (error) {
         handleResolverError(error);
       }
@@ -83,7 +90,7 @@ export const resolvers = {
         });
       }
       try {
-        return await requestService.getPublicRequest(args.requestId);
+        return await getDefaultService().getPublicRequest(args.requestId);
       } catch (error) {
         handleResolverError(error);
       }
@@ -96,7 +103,7 @@ export const resolvers = {
     ) => {
       requireAdmin(ctx);
       try {
-        return await requestService.getDashboardSummary();
+        return await getDefaultService().getDashboardSummary();
       } catch (error) {
         handleResolverError(error);
       }
@@ -117,7 +124,7 @@ export const resolvers = {
       }
 
       try {
-        const created = await requestService.submitRequest(args.input);
+        const created = await getDefaultService().submitRequest(args.input);
         return {
           success: true,
           requestId: created.requestId,
@@ -136,7 +143,7 @@ export const resolvers = {
     ) => {
       const adminEmail = requireAdmin(ctx);
       try {
-        return await requestService.updateStatus(args, adminEmail);
+        return await getDefaultService().updateStatus(args, adminEmail);
       } catch (error) {
         handleResolverError(error);
       }
@@ -149,7 +156,7 @@ export const resolvers = {
     ) => {
       requireAdmin(ctx);
       try {
-        return await requestService.updatePriority(args);
+        return await getDefaultService().updatePriority(args);
       } catch (error) {
         handleResolverError(error);
       }
@@ -162,7 +169,7 @@ export const resolvers = {
     ) => {
       const adminEmail = requireAdmin(ctx);
       try {
-        return await requestService.addInternalNote(args, adminEmail);
+        return await getDefaultService().addInternalNote(args, adminEmail);
       } catch (error) {
         handleResolverError(error);
       }
